@@ -1,0 +1,39 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+
+/* ── Fix global: gráficos ocupan toda la pantalla sin scroll ── */
+
+/* ion-content sin scroll — los gráficos se adaptan al viewport */
+ion-page {
+  --overflow: hidden;
+}
+
+ion-content {
+  --overflow: hidden;
+}
+
+/* El grid ocupa todo el alto disponible de ion-content */
+ion-content .dashboard-grid {
+  height: 100%;
+  padding: 8px !important;
+}
+
+/* Cada fila del grid necesita height explícito para que los hijos lo hereden */
+ion-content ion-grid {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+ion-content ion-row {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+ion-content ion-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
